@@ -31,7 +31,8 @@ if errorlevel 1 goto failed
 
 echo.
 echo Done. The website files are in C:\Repos\books.neilennis.com\site
-echo Review the changes, then commit and push them with GitHub Desktop.
+echo "0 files needed copying" means the export already matches site; it does not mean there are no unpublished changes.
+echo Review the changes in GitHub Desktop, then commit and push them.
 echo This command did not commit, push, or change the live website.
 if /i not "%~1"=="/nopause" pause
 exit /b 0

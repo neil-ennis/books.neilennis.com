@@ -146,7 +146,10 @@ def main() -> None:
     sitemap_changed = sitemap_target.read_bytes() != sitemap
 
     print(f"Export files: {len(files)}")
-    print(f"Copy: {Counter(action for _, _, action, _ in copy_ops)}; skipped: {dict(skipped)}")
+    if copy_ops:
+        print(f"Export to site/: {dict(Counter(action for _, _, action, _ in copy_ops))}; skipped: {dict(skipped)}")
+    else:
+        print(f"Export to site/: 0 files needed copying; the export already matches site/. Skipped: {dict(skipped)}")
     print(f"New shortlinks: {added_ids or 'none; already mapped'}")
     print(f"Sitemap: {original_url_count} existing URLs, {len(urls) - original_url_count} added")
     print(f"RSS: {'update' if feed_changed else 'unchanged'}")
